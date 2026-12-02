@@ -1,0 +1,44 @@
+# scripts/gdbinit — подключение GDB к `make debug`
+#
+#   терминал 1:  make debug        # QEMU: -s -S  (tcp::1234, старт с паузы)
+#   терминал 2:  gdb -x scripts/gdbinit
+#
+# -S держит машину на паузе, пока мы не дадим команду, поэтому
+# `continue` здесь же «будит» гостя. Символы берутся из build/kernel.elf —
+# он собирается с -g (см. CFLAGS в Makefile).
+#
+# ПОЧЕМУ ТОЧКА kmain ЛОВИТСЯ, ХОТЯ ЯДРО «ЕЩЁ НЕ ЗАГРУЖЕНО»:
+# QEMU не вшивает INT3 в память, а ставит breakpoint'ы уровня перевода
+# (cpu_breakpoint_insert / BP_GDB) — то есть проверяется адрес, а не байт.
+# Поэтому memcpy stage2 (0x20000 → 0x100000) точку останова не затирает.
+# Если бы брался настоящий INT3, breakpoint пропал бы именно на этой копии —
+# и выглядело бы как «GDB иногда не ловит kmain».
+
+set confirm off
+set pagination off
+set architecture i386
+
+file build/kernel.elf
+target remote localhost:1234
+
+# Стандартная пара для этого проекта:
+#   kmain  — начало «нормальной» жизни (всё до — загрузчик и самопроверки);
+#   panic  — сюда приходят все *** PANIC: ***; bt по кадрам обязательно
+#            разворачивается, потому что в KFLAGS стоит -fno-omit-frame-pointer
+#            (см. docs/01-architecture.md §12.6, п. 8).
+break kmain
+break panic
+
+# Полезные адреса при отладке конкретных подсистем — раскомментируйте:
+#   break vfs_file_close    # ловушка двойного закрытия fd (§12.6, п. 8)
+#   break kfree             # + kring: последние освобождения (там же)
+#   break schedule
+#   break sfs_mount
+#
+# Полезные команды на месте:
+#   info registers          # eip/esp/eflags + сегменты
+#   x/16wx $esp             # что на стеке
+#   x/32i $eip              # код вокруг eip
+#   bt                      # цепочка кадров (кадровый указатель честный)
+#   layout src              # исходник рядом (нужен terminal, не дистрибутивная
+#                           # minimal-сборка gdb)

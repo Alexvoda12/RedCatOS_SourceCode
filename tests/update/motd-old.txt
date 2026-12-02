@@ -1,0 +1,2 @@
+Welcome to RedCatOS 0.11 - an educational operating system.
+Everything here was built from scratch: bootloader, kernel, drivers, FS, shell.
