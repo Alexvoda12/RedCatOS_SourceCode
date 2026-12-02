@@ -31,6 +31,28 @@
 
 ---
 
+## Как это выглядит
+
+<p align="center">
+  <img src="screenshots/03-start-menu.png" alt="RedCatOS: рабочий стол, панель задач и меню «Пуск»" width="900">
+</p>
+
+<p align="center"><em>Stage 41, реальный QEMU, 1024×768: звёздный рабочий стол, меню «Пуск», часы и панель задач.</em></p>
+
+| Вход в систему | Рабочий стол |
+|:---:|:---:|
+| <img src="screenshots/01-login.png" alt="Экран входа RedCatOS" width="430"> | <img src="screenshots/02-desktop.png" alt="Рабочий стол RedCatOS" width="430"> |
+| **Терминал** | **Блокнот** |
+| <img src="screenshots/04-terminal.png" alt="Терминал RedCatOS" width="430"> | <img src="screenshots/05-notepad.png" alt="Блокнот RedCatOS" width="430"> |
+| **Проводник** | **Настройки** |
+| <img src="screenshots/06-explorer.png" alt="Проводник RedCatOS" width="430"> | <img src="screenshots/07-settings.png" alt="Настройки RedCatOS" width="430"> |
+
+Все снимки сделаны с текущей сборки Stage 41 в QEMU, без рендеров и
+фотошопа. Это настоящий VBE-экран 1024×768: окна, меню, курсор и
+русские шрифты рисует сама ОС.
+
+---
+
 ## Требования
 
 | Пакет | Зачем |
